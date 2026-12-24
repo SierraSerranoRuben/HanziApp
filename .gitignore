@@ -1,4 +1,6 @@
-.mp3
-.pdf
-.png
-.jpg
+*.mp3
+*.pdf
+*.png
+*.jpg
+
+.HanziApp/
