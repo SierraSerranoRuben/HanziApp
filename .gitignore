@@ -6,3 +6,8 @@
 audio_catalog*.json
 
 .HanziApp/
+
+__pycache__/
+scripts/data/
+audio_catalog*.json
+*.wav
