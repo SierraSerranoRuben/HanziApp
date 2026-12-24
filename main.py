@@ -1,4 +1,5 @@
 from pathlib import Path
+import sys
 
 from tones.audio_catalog import load_audios, save_catalog
 from tones.detector import evaluate_audios
@@ -11,10 +12,14 @@ PATH_CATALOG = BASE_DIR / "audio_catalog.json"
 
 
 def main():
-    if not PATH_MUESTRAS.is_dir():
-        raise SystemExit(f"No existe la carpeta: {PATH_MUESTRAS}")
+    folder_name = sys.argv[1] if len(sys.argv) > 1 else "adjust"
+    folder = BASE_DIR / "tones" / "samples" / folder_name
+    catalog = BASE_DIR / f"audio_catalog_{folder_name}.json"
 
-    audios = load_audios(PATH_MUESTRAS)
+    if not folder.is_dir():
+        raise SystemExit(f"No existe la carpeta: {folder}")
+
+    audios = load_audios(folder)
 
     evaluate_audios(audios)
 
@@ -26,7 +31,7 @@ def main():
     hits = sum(audio.evaluations[-1].correct for audio in audios)
     print(f"\nAciertos: {hits} de {len(audios)}")
 
-    save_catalog(audios, PATH_CATALOG)
+    save_catalog(audios, catalog)
 
 
 if __name__ == "__main__":

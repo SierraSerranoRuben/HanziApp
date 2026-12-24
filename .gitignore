@@ -2,5 +2,7 @@
 *.pdf
 *.png
 *.jpg
+*.wav
+audio_catalog*.json
 
 .HanziApp/
