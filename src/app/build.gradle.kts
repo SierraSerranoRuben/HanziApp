@@ -34,6 +34,7 @@ android {
     buildFeatures {
         compose = true
     }
+    sourceSets["main"].assets.directories.add("../../assets_data")
 }
 
 dependencies {
