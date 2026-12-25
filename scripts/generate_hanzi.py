@@ -195,13 +195,30 @@ def save_entries(path: Path, entries: list[dict]) -> None:
     json_dict = json.dumps(entries, ensure_ascii=False, indent=2)
     path.write_text(json_dict, encoding="utf-8")
 
+def load_ids(path: Path) -> dict[str, int]:
+    """Devuelve el id de cada carácter ya guardado"""
+    if not path.exists():
+        return {}
+    else:
+        entries = json.loads(path.read_text(encoding="utf-8"))
+        return {entry["hanzi"]: entry["id"] for entry in entries}
+
+
 def main():
     entries = []
     level = 1
     for char, data in STARTER_CHARACTERS.items():
         print(code_point(char), char, data["pinyinNumeric"], data["meaningEs"])
 
-    for entry_id, (char, data) in enumerate(STARTER_CHARACTERS.items(), start=1):
+    ids = load_ids(OUTPUT_PATH)
+    next_id = max(ids.values(), default=0) + 1
+
+    for char, data in STARTER_CHARACTERS.items():
+        if char in ids:
+            entry_id = ids[char]
+        else:
+            entry_id = next_id
+            next_id += 1
         entries.append(build_entry(entry_id, char, data, level))
 
     print(f"Nº characters: {len(STARTER_CHARACTERS)}")
@@ -210,7 +227,6 @@ def main():
         print(entry)
 
     save_entries(OUTPUT_PATH, entries)
-
 
 if __name__ == "__main__":
     print(FILE_PATH)
