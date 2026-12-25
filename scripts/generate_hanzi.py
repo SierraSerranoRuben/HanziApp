@@ -1,8 +1,9 @@
 import json
 from pathlib import Path
 
-FILE_PATH = Path("__file__").resolve()
-BASE_PATH = FILE_PATH.resolve().parent
+FILE_PATH = Path(__file__).resolve()
+BASE_PATH = FILE_PATH.parent.parent
+OUTPUT_PATH = BASE_PATH / "assets_data" / "characters_seed.json"
 
 STARTER_CHARACTERS = {
     "我": {
@@ -188,6 +189,12 @@ def build_entry(entry_id: int, char: str, data: dict, level: int) -> dict:
         "exampleAudioFile": f"audios/ex/{code}.mp3",
     }
 
+def save_entries(path: Path, entries: list[dict]) -> None:
+    """Guarda las entries en un archivo JSON"""
+    path.parent.mkdir(parents = True, exist_ok = True)
+    json_dict = json.dumps(entries, ensure_ascii=False, indent=2)
+    path.write_text(json_dict, encoding="utf-8")
+
 def main():
     entries = []
     level = 1
@@ -201,6 +208,8 @@ def main():
 
     for entry in entries:
         print(entry)
+
+    save_entries(OUTPUT_PATH, entries)
 
 
 if __name__ == "__main__":
