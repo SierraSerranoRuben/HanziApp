@@ -1,9 +1,15 @@
 import json
 from pathlib import Path
 
+from urllib.parse import quote
+from urllib.request import urlopen
+
+STROKES_URL = "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/{}.json"
+
 FILE_PATH = Path(__file__).resolve()
 BASE_PATH = FILE_PATH.parent.parent
 OUTPUT_PATH = BASE_PATH / "assets_data" / "characters_seed.json"
+ASSETS_PATH = BASE_PATH / "assets_data"
 
 STARTER_CHARACTERS = {
     "我": {
@@ -203,6 +209,15 @@ def load_ids(path: Path) -> dict[str, int]:
         entries = json.loads(path.read_text(encoding="utf-8"))
         return {entry["hanzi"]: entry["id"] for entry in entries}
 
+def download_strokes(char: str, path: Path) -> None:
+    """Descarga los trazos de un carácter en caso de que aún no esten guardados"""
+    if path.exists():
+        return
+    path.parent.mkdir(parents = True, exist_ok = True)
+    url = STROKES_URL.format(quote(char))
+    with urlopen(url, timeout=30) as response:
+        path.write_bytes(response.read())
+
 
 def main():
     entries = []
@@ -227,6 +242,7 @@ def main():
         print(entry)
 
     save_entries(OUTPUT_PATH, entries)
+    download_strokes("学", ASSETS_PATH / "strokes" / "5b66.json")
 
 if __name__ == "__main__":
     print(FILE_PATH)
