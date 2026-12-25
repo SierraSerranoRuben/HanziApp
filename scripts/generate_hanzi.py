@@ -4,12 +4,16 @@ from pathlib import Path
 from urllib.parse import quote
 from urllib.request import urlopen
 
+import edge_tts
+
 STROKES_URL = "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/{}.json"
 
 FILE_PATH = Path(__file__).resolve()
 BASE_PATH = FILE_PATH.parent.parent
 OUTPUT_PATH = BASE_PATH / "assets_data" / "characters_seed.json"
 ASSETS_PATH = BASE_PATH / "assets_data"
+
+TTS_VOICE = "zh-CN-XiaoxiaoNeural"
 
 STARTER_CHARACTERS = {
     "我": {
@@ -219,10 +223,22 @@ def download_strokes(char: str, path: Path) -> None:
         path.write_bytes(response.read())
 
 def count_strokes(path: Path) -> int:
+    """Cuenta el número de trazos de un carácter"""
     data = json.loads(path.read_text(encoding="utf-8"))
     return len(data["strokes"])
 
+def generate_audio(text: str, path: Path) -> None:
+    """Genera el audio de un texto en caso de que aún no esté guardado"""
+    if path.exists():
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial_path = path.with_suffix(".part")
+    edge_tts.Communicate(text, TTS_VOICE, rate="-30%").save_sync(str(partial_path))
+    partial_path.replace(path)
+
 def main():
+    # Caracteres que no se pronuncian bien sueltos: se dice esta palabra en su lugar.
+    AUDIO_TEXTS = {"了": "好了"}
     entries = []
     level = 1
 
@@ -239,6 +255,8 @@ def main():
         strokes_path = ASSETS_PATH / entry["strokeDataFile"]
         download_strokes(char, ASSETS_PATH / entry["strokeDataFile"])
         entry["strokeCount"] = count_strokes(ASSETS_PATH / strokes_path)
+        generate_audio(entry["hanzi"], ASSETS_PATH / entry["audioFile"])
+        generate_audio(entry["exampleWord"], ASSETS_PATH / entry["exampleAudioFile"])
         entries.append(entry)
 
     print(f"Nº characters: {len(entries)}")
