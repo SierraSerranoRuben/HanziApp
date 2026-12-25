@@ -218,12 +218,13 @@ def download_strokes(char: str, path: Path) -> None:
     with urlopen(url, timeout=30) as response:
         path.write_bytes(response.read())
 
+def count_strokes(path: Path) -> int:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return len(data["strokes"])
 
 def main():
     entries = []
     level = 1
-    for char, data in STARTER_CHARACTERS.items():
-        print(code_point(char), char, data["pinyinNumeric"], data["meaningEs"])
 
     ids = load_ids(OUTPUT_PATH)
     next_id = max(ids.values(), default=0) + 1
@@ -234,17 +235,15 @@ def main():
         else:
             entry_id = next_id
             next_id += 1
-        entries.append(build_entry(entry_id, char, data, level))
+        entry = build_entry(entry_id, char, data, level)
+        strokes_path = ASSETS_PATH / entry["strokeDataFile"]
+        download_strokes(char, ASSETS_PATH / entry["strokeDataFile"])
+        entry["strokeCount"] = count_strokes(ASSETS_PATH / strokes_path)
+        entries.append(entry)
 
-    print(f"Nº characters: {len(STARTER_CHARACTERS)}")
-
-    for entry in entries:
-        print(entry)
+    print(f"Nº characters: {len(entries)}")
 
     save_entries(OUTPUT_PATH, entries)
-    download_strokes("学", ASSETS_PATH / "strokes" / "5b66.json")
 
 if __name__ == "__main__":
-    print(FILE_PATH)
-    print(BASE_PATH)
     main()

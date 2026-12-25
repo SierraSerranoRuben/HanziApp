@@ -11,7 +11,8 @@
     "level": 1,
     "strokeDataFile": "strokes/6211.json",
     "audioFile": "audios/char/6211.mp3",
-    "exampleAudioFile": "audios/ex/6211.mp3"
+    "exampleAudioFile": "audios/ex/6211.mp3",
+    "strokeCount": 7
   },
   {
     "id": 2,
@@ -25,7 +26,8 @@
     "level": 1,
     "strokeDataFile": "strokes/5b66.json",
     "audioFile": "audios/char/5b66.mp3",
-    "exampleAudioFile": "audios/ex/5b66.mp3"
+    "exampleAudioFile": "audios/ex/5b66.mp3",
+    "strokeCount": 8
   },
   {
     "id": 3,
@@ -39,7 +41,8 @@
     "level": 1,
     "strokeDataFile": "strokes/4e86.json",
     "audioFile": "audios/char/4e86.mp3",
-    "exampleAudioFile": "audios/ex/4e86.mp3"
+    "exampleAudioFile": "audios/ex/4e86.mp3",
+    "strokeCount": 2
   },
   {
     "id": 4,
@@ -53,7 +56,8 @@
     "level": 1,
     "strokeDataFile": "strokes/4f60.json",
     "audioFile": "audios/char/4f60.mp3",
-    "exampleAudioFile": "audios/ex/4f60.mp3"
+    "exampleAudioFile": "audios/ex/4f60.mp3",
+    "strokeCount": 7
   },
   {
     "id": 5,
@@ -67,7 +71,8 @@
     "level": 1,
     "strokeDataFile": "strokes/4ed6.json",
     "audioFile": "audios/char/4ed6.mp3",
-    "exampleAudioFile": "audios/ex/4ed6.mp3"
+    "exampleAudioFile": "audios/ex/4ed6.mp3",
+    "strokeCount": 5
   },
   {
     "id": 6,
@@ -81,7 +86,8 @@
     "level": 1,
     "strokeDataFile": "strokes/597d.json",
     "audioFile": "audios/char/597d.mp3",
-    "exampleAudioFile": "audios/ex/597d.mp3"
+    "exampleAudioFile": "audios/ex/597d.mp3",
+    "strokeCount": 6
   },
   {
     "id": 7,
@@ -95,7 +101,8 @@
     "level": 1,
     "strokeDataFile": "strokes/662f.json",
     "audioFile": "audios/char/662f.mp3",
-    "exampleAudioFile": "audios/ex/662f.mp3"
+    "exampleAudioFile": "audios/ex/662f.mp3",
+    "strokeCount": 9
   },
   {
     "id": 8,
@@ -109,7 +116,8 @@
     "level": 1,
     "strokeDataFile": "strokes/4e0d.json",
     "audioFile": "audios/char/4e0d.mp3",
-    "exampleAudioFile": "audios/ex/4e0d.mp3"
+    "exampleAudioFile": "audios/ex/4e0d.mp3",
+    "strokeCount": 4
   },
   {
     "id": 9,
@@ -123,7 +131,8 @@
     "level": 1,
     "strokeDataFile": "strokes/4eba.json",
     "audioFile": "audios/char/4eba.mp3",
-    "exampleAudioFile": "audios/ex/4eba.mp3"
+    "exampleAudioFile": "audios/ex/4eba.mp3",
+    "strokeCount": 2
   },
   {
     "id": 10,
@@ -137,7 +146,8 @@
     "level": 1,
     "strokeDataFile": "strokes/5927.json",
     "audioFile": "audios/char/5927.mp3",
-    "exampleAudioFile": "audios/ex/5927.mp3"
+    "exampleAudioFile": "audios/ex/5927.mp3",
+    "strokeCount": 3
   },
   {
     "id": 11,
@@ -151,7 +161,8 @@
     "level": 1,
     "strokeDataFile": "strokes/5c0f.json",
     "audioFile": "audios/char/5c0f.mp3",
-    "exampleAudioFile": "audios/ex/5c0f.mp3"
+    "exampleAudioFile": "audios/ex/5c0f.mp3",
+    "strokeCount": 3
   },
   {
     "id": 12,
@@ -165,7 +176,8 @@
     "level": 1,
     "strokeDataFile": "strokes/4e2d.json",
     "audioFile": "audios/char/4e2d.mp3",
-    "exampleAudioFile": "audios/ex/4e2d.mp3"
+    "exampleAudioFile": "audios/ex/4e2d.mp3",
+    "strokeCount": 4
   },
   {
     "id": 13,
@@ -179,7 +191,8 @@
     "level": 1,
     "strokeDataFile": "strokes/56fd.json",
     "audioFile": "audios/char/56fd.mp3",
-    "exampleAudioFile": "audios/ex/56fd.mp3"
+    "exampleAudioFile": "audios/ex/56fd.mp3",
+    "strokeCount": 8
   },
   {
     "id": 14,
@@ -193,7 +206,8 @@
     "level": 1,
     "strokeDataFile": "strokes/751f.json",
     "audioFile": "audios/char/751f.mp3",
-    "exampleAudioFile": "audios/ex/751f.mp3"
+    "exampleAudioFile": "audios/ex/751f.mp3",
+    "strokeCount": 5
   },
   {
     "id": 15,
@@ -207,7 +221,8 @@
     "level": 1,
     "strokeDataFile": "strokes/5988.json",
     "audioFile": "audios/char/5988.mp3",
-    "exampleAudioFile": "audios/ex/5988.mp3"
+    "exampleAudioFile": "audios/ex/5988.mp3",
+    "strokeCount": 6
   },
   {
     "id": 16,
@@ -221,7 +236,8 @@
     "level": 1,
     "strokeDataFile": "strokes/7238.json",
     "audioFile": "audios/char/7238.mp3",
-    "exampleAudioFile": "audios/ex/7238.mp3"
+    "exampleAudioFile": "audios/ex/7238.mp3",
+    "strokeCount": 8
   },
   {
     "id": 17,
@@ -235,7 +251,8 @@
     "level": 1,
     "strokeDataFile": "strokes/5403.json",
     "audioFile": "audios/char/5403.mp3",
-    "exampleAudioFile": "audios/ex/5403.mp3"
+    "exampleAudioFile": "audios/ex/5403.mp3",
+    "strokeCount": 6
   },
   {
     "id": 18,
@@ -249,7 +266,8 @@
     "level": 1,
     "strokeDataFile": "strokes/559d.json",
     "audioFile": "audios/char/559d.mp3",
-    "exampleAudioFile": "audios/ex/559d.mp3"
+    "exampleAudioFile": "audios/ex/559d.mp3",
+    "strokeCount": 12
   },
   {
     "id": 19,
@@ -263,7 +281,8 @@
     "level": 1,
     "strokeDataFile": "strokes/6c34.json",
     "audioFile": "audios/char/6c34.mp3",
-    "exampleAudioFile": "audios/ex/6c34.mp3"
+    "exampleAudioFile": "audios/ex/6c34.mp3",
+    "strokeCount": 4
   },
   {
     "id": 20,
@@ -277,6 +296,7 @@
     "level": 1,
     "strokeDataFile": "strokes/8fd8.json",
     "audioFile": "audios/char/8fd8.mp3",
-    "exampleAudioFile": "audios/ex/8fd8.mp3"
+    "exampleAudioFile": "audios/ex/8fd8.mp3",
+    "strokeCount": 7
   }
 ]
