@@ -11,19 +11,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import io.github.sierraserranoruben.hanziapp.domain.HanziCharacter
 import io.github.sierraserranoruben.hanziapp.ui.theme.HanziAppTheme
+import kotlinx.serialization.json.Json
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val seedText = assets.open("characters_seed.json").bufferedReader().use { it.readText() }
-        val characterCount = seedText.split("\"hanzi\"").size - 1
+        val characters = Json.decodeFromString<List<HanziCharacter>>(seedText)
         setContent {
             HanziAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "$characterCount",
+                        name = characters[1].hanzi,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

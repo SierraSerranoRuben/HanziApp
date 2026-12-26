@@ -1,5 +1,8 @@
 package io.github.sierraserranoruben.hanziapp.domain
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class HanziCharacter(
     val id: Int,
     val hanzi: String,
