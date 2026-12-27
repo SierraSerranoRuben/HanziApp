@@ -28,10 +28,11 @@ Es minimalista y funciona **100 % sin conexión**, para estudiar a diario sin di
  
 - [x] **Hito 1: Datos iniciales.** 20 caracteres con significado, ejemplo, trazos y audio.
 - [ ] **Hito 2: App mínima.** Ver una tarjeta, oírla, evaluarla y guardar el progreso.
-- [ ] **Hito 3: Uso real.** 14 días seguidos de estudio, corrigiendo solo lo que moleste.
-- [ ] **Hito 4: Trazos.** Animación del orden de escritura en la tarjeta.
-- [ ] **Hito 5: Más contenido.** Resto del HSK 1, sin perder el progreso.
-- [ ] **Hito 6: Tonos.** Grabar la voz del usuario y ayudarle a corregir la pronunciación.
+- [ ] **Hito 3: Trazos.** Animación del orden de escritura en la tarjeta.
+- [ ] **Hito 4: Más contenido.** Resto del HSK 1, sin perder el progreso.
+- [ ] **Hito 5: Tonos.** Grabar la voz del usuario y ayudarle a corregir la pronunciación.
+- [ ] **Hito 6: Prueba.** 14 días seguidos de estudio, corrigiendo solo lo que moleste.
+- [ ] **Hito 7: Modelización.** Ajustar el modelo de memoria con datos de repasos y compararlo con SM-2.
  
 Cada hito se desarrolla en su propia rama y se une a `main` al terminar.
  
@@ -47,9 +48,9 @@ Cada hito se desarrolla en su propia rama y se une a `main` al terminar.
 | Interfaz | Jetpack Compose |
 | Base de datos local | Room, con contenido y progreso en tablas separadas |
 | Preferencias | DataStore |
-| Repasos | FSRS (Free Spaced Repetition Scheduler) |
+| Repasos | FSRS-6 (Free Spaced Repetition Scheduler), con planificador propio |
 | Trazos | `Canvas`, con datos de *Hanzi Writer* |
-| Preparación de datos | Python |
+| Preparación de datos y modelización | Python |
  
 ---
  
@@ -66,7 +67,7 @@ HanziApp/
 │       ├── char/               # Carácter
 │       └── ex/                 # Palabra de ejemplo
 ├── src/                        # Proyecto Android
-└── tones/                      # Detector de tonos experimental, en pausa hasta el Hito 6
+└── tones/                      # Detector de tonos experimental, en pausa hasta el Hito 5
 ```
  
 Los archivos se nombran con el código Unicode del carácter en hexadecimal: `学` → `5b66`.
@@ -94,7 +95,7 @@ Solo descarga lo que falta y conserva el `id` de cada carácter.
  
 - **Trazos:** [Hanzi Writer Data](https://github.com/chanind/hanzi-writer-data), derivado de [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) y de fuentes de Arphic Technology. Licencia: [Arphic Public License](assets_data/strokes/ARPHICPL.TXT).
 - **Significados y ejemplos:** escritos a mano para este proyecto.
-- **Audio:** generado en local con `edge-tts`, solo para pruebas. No se incluye en el repositorio, y se sustituirá por una fuente con licencia clara antes de publicar la app.
+- **Audio:** generado en local con `edge-tts`, solo para pruebas. No se incluye en el repositorio.
  
 ---
  
@@ -124,10 +125,11 @@ It is minimalist and works **100% offline**, so you can study every day without 
  
 - [x] **Milestone 1: Starter data.** 20 characters with meaning, example, strokes and audio.
 - [ ] **Milestone 2: Minimal app.** See a card, hear it, rate it and save progress.
-- [ ] **Milestone 3: Daily use.** 14 days of study in a row, fixing only what gets in the way.
-- [ ] **Milestone 4: Strokes.** Stroke order animation on the card.
-- [ ] **Milestone 5: More content.** The rest of HSK 1, without losing progress.
-- [ ] **Milestone 6: Tones.** Record the user's voice and help correct their pronunciation.
+- [ ] **Milestone 3: Strokes.** Stroke order animation on the card.
+- [ ] **Milestone 4: More content.** The rest of HSK 1, without losing progress.
+- [ ] **Milestone 5: Tones.** Record the user's voice and help correct their pronunciation.
+- [ ] **Milestone 6: Trial.** 14 days of study in a row, fixing only what gets in the way.
+- [ ] **Milestone 7: Modeling.** Fit the memory model to review data and compare it with SM-2.
  
 Each milestone is developed in its own branch and merged into `main` when finished.
  
@@ -143,9 +145,9 @@ Each milestone is developed in its own branch and merged into `main` when finish
 | Interface | Jetpack Compose |
 | Local database | Room, with content and progress in separate tables |
 | Preferences | DataStore |
-| Reviews | FSRS (Free Spaced Repetition Scheduler) |
+| Reviews | FSRS-6 (Free Spaced Repetition Scheduler), with its own scheduler |
 | Strokes | `Canvas`, with *Hanzi Writer* data |
-| Data preparation | Python |
+| Data preparation and modeling | Python |
  
 ---
  
@@ -162,7 +164,7 @@ HanziApp/
 │       ├── char/               # Character
 │       └── ex/                 # Example word
 ├── src/                        # Android project
-└── tones/                      # Experimental tone detector, on hold until Milestone 6
+└── tones/                      # Experimental tone detector, on hold until Milestone 5
 ```
  
 Files are named after the character's Unicode code point in hexadecimal: `学` → `5b66`.
@@ -190,5 +192,5 @@ It only downloads what is missing and keeps the `id` of each character.
  
 - **Strokes:** [Hanzi Writer Data](https://github.com/chanind/hanzi-writer-data), derived from [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) and Arphic Technology fonts. License: [Arphic Public License](assets_data/strokes/ARPHICPL.TXT).
 - **Meanings and examples:** handwritten for this project.
-- **Audio:** generated locally with `edge-tts`, for testing only. It is not included in the repository, and it will be replaced by a source with a clear license before the app is published.
+- **Audio:** generated locally with `edge-tts`, for testing only. It is not included in the repository.
  
