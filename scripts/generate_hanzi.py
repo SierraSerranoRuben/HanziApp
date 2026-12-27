@@ -238,7 +238,7 @@ def generate_audio(text: str, path: Path) -> None:
 
 def main():
     # Caracteres que no se pronuncian bien sueltos: se dice esta palabra en su lugar.
-    AUDIO_TEXTS = {"了": "好了"}
+    # AUDIO_TEXTS = {"了": "好了"}
     entries = []
     level = 1
 
