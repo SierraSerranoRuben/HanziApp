@@ -1,5 +1,7 @@
 package io.github.sierraserranoruben.hanziapp.domain
 
+import kotlin.math.exp
+
 /** Parámetros por defecto de FSRS-6. */
 val DEFAULT_PARAMETERS = listOf(
     0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194,
@@ -10,4 +12,10 @@ val DEFAULT_PARAMETERS = listOf(
 /** Estabilidad tras ver un carácter por primera vez. */
 fun initialStability(rating: Rating): Double {
     return DEFAULT_PARAMETERS[rating.value - 1]
+}
+
+/** Dificultad tras ver un carácter por primera vez, de 1 (fácil) a 10 (difícil). */
+fun initialDifficulty(rating: Rating): Double {
+    val difficulty = DEFAULT_PARAMETERS[4] - exp(DEFAULT_PARAMETERS[5] * (rating.value - 1)) + 1
+    return difficulty.coerceIn(1.0, 10.0)
 }

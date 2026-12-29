@@ -14,5 +14,16 @@ class MemoryModelTest {
         // HARD -> 1.2931
         // GOOD -> 2.3065
         // EASY -> 8.2956
+
+    }
+    @Test
+    fun `first rating sets initial difficulty`() {
+        assertEquals(6.4133, initialDifficulty(Rating.AGAIN), 0.0001);
+        assertEquals(5.1122, initialDifficulty(Rating.HARD), 0.0001);
+        assertEquals(2.1181, initialDifficulty(Rating.GOOD), 0.0001);
+        assertEquals(1.0, initialDifficulty(Rating.EASY), 0.0001)
+        // HARD -> 5.1122
+        // GOOD -> 2.1181
+        // EASY -> 1.0
     }
 }
