@@ -34,4 +34,12 @@ class MemoryModelTest {
         assertEquals(4.9902, nextDifficulty(5.0, Rating.GOOD), 0.0001);
         assertEquals(3.3145, nextDifficulty(5.0, Rating.EASY), 0.0001);
     }
+
+    @Test
+    fun `recalling increases stability`(){
+        assertEquals(23.2469, stabilityAfterRecall(5.0, 10.0, 0.9, Rating.HARD), 0.0001);
+        assertEquals(32.0267, stabilityAfterRecall(5.0, 10.0, 0.9, Rating.GOOD), 0.0001);
+        assertEquals(51.2539, stabilityAfterRecall(5.0, 10.0, 0.9, Rating.EASY), 0.0001);
+        assertEquals(81.7064, stabilityAfterRecall(5.0, 10.0, 0.7, Rating.GOOD), 0.0001);
+    }
 }

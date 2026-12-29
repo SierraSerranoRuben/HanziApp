@@ -1,6 +1,7 @@
 package io.github.sierraserranoruben.hanziapp.domain
 
 import kotlin.math.exp
+import kotlin.math.pow
 
 /** Parámetros por defecto de FSRS-6. */
 val DEFAULT_PARAMETERS = listOf(
@@ -30,4 +31,23 @@ fun nextDifficulty(difficulty: Double, rating: Rating): Double {
     val target = rawInitialDifficulty(Rating.EASY)
     val next = DEFAULT_PARAMETERS[7] * target + (1 - DEFAULT_PARAMETERS[7]) * damped
     return next.coerceIn(1.0, 10.0)
+}
+
+/** Estabilidad después de recordar un carácter. */
+fun stabilityAfterRecall(
+    difficulty: Double,
+    stability: Double,
+    retrievability: Double,
+    rating: Rating,
+): Double {
+    val ease = 11 - difficulty
+    val saturation = stability.pow(-DEFAULT_PARAMETERS[9])
+    val surprise = exp(((1 - retrievability) * DEFAULT_PARAMETERS[10])) - 1
+    val button = when (rating) {
+        Rating.HARD -> DEFAULT_PARAMETERS[15]
+        Rating.EASY -> DEFAULT_PARAMETERS[16]
+        else -> 1.0
+    }
+    val growth = exp(DEFAULT_PARAMETERS[8]) * ease * saturation * surprise * button
+    return stability * (1 + growth)
 }
