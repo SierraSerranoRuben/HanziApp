@@ -26,4 +26,12 @@ class MemoryModelTest {
         // GOOD -> 2.1181
         // EASY -> 1.0
     }
+
+    @Test
+    fun `reviews change difficulty`(){
+        assertEquals(8.3418, nextDifficulty(5.0, Rating.AGAIN), 0.0001);
+        assertEquals(6.666, nextDifficulty(5.0, Rating.HARD), 0.0001);
+        assertEquals(4.9902, nextDifficulty(5.0, Rating.GOOD), 0.0001);
+        assertEquals(3.3145, nextDifficulty(5.0, Rating.EASY), 0.0001);
+    }
 }

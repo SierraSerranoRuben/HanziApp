@@ -15,7 +15,19 @@ fun initialStability(rating: Rating): Double {
 }
 
 /** Dificultad tras ver un carácter por primera vez, de 1 (fácil) a 10 (difícil). */
+private fun rawInitialDifficulty(rating: Rating): Double {
+    return DEFAULT_PARAMETERS[4] - exp(DEFAULT_PARAMETERS[5] * (rating.value - 1)) + 1
+}
+
 fun initialDifficulty(rating: Rating): Double {
-    val difficulty = DEFAULT_PARAMETERS[4] - exp(DEFAULT_PARAMETERS[5] * (rating.value - 1)) + 1
-    return difficulty.coerceIn(1.0, 10.0)
+    return rawInitialDifficulty(rating).coerceIn(1.0, 10.0)
+}
+
+/** Dificultad después de repasar un carácter. */
+fun nextDifficulty(difficulty: Double, rating: Rating): Double {
+    val change = - DEFAULT_PARAMETERS[6] * (rating.value - 3)
+    val damped = difficulty + (change) * (10 - difficulty) / 9
+    val target = rawInitialDifficulty(Rating.EASY)
+    val next = DEFAULT_PARAMETERS[7] * target + (1 - DEFAULT_PARAMETERS[7]) * damped
+    return next.coerceIn(1.0, 10.0)
 }
