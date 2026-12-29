@@ -1,6 +1,7 @@
 package io.github.sierraserranoruben.hanziapp.domain
 
 import kotlin.math.exp
+import kotlin.math.min
 import kotlin.math.pow
 
 /** Parámetros por defecto de FSRS-6. */
@@ -50,4 +51,18 @@ fun stabilityAfterRecall(
     }
     val growth = exp(DEFAULT_PARAMETERS[8]) * ease * saturation * surprise * button
     return stability * (1 + growth)
+}
+
+/** Estabilidad después de olvidar un carácter. */
+fun stabilityAfterForgetting(
+    difficulty: Double,
+    stability: Double,
+    retrievability: Double,
+): Double {
+    val ease = difficulty.pow(-DEFAULT_PARAMETERS[12])
+    val previous = (stability + 1).pow(DEFAULT_PARAMETERS[13]) - 1
+    val margin = exp((1 - retrievability) * DEFAULT_PARAMETERS[14])
+    val next = DEFAULT_PARAMETERS[11] * ease * previous * margin
+    val limit = stability / exp(DEFAULT_PARAMETERS[17] * DEFAULT_PARAMETERS[18])
+    return min(next, limit)
 }

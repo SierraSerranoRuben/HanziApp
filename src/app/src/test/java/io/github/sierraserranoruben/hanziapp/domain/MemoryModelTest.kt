@@ -42,4 +42,14 @@ class MemoryModelTest {
         assertEquals(51.2539, stabilityAfterRecall(5.0, 10.0, 0.9, Rating.EASY), 0.0001);
         assertEquals(81.7064, stabilityAfterRecall(5.0, 10.0, 0.7, Rating.GOOD), 0.0001);
     }
+
+    @Test
+    fun `forgetting reduces stability`(){
+        assertEquals(1.392, stabilityAfterForgetting(5.0, 10.0, 0.9), 0.0001);
+        assertEquals(1.3524, stabilityAfterForgetting(8.0, 10.0, 0.9), 0.0001);
+        assertEquals(3.7473, stabilityAfterForgetting(5.0, 100.0, 0.9), 0.0001);
+        assertEquals(1.9356, stabilityAfterForgetting(5.0, 10.0, 0.7), 0.0001);
+        assertEquals(0.4759, stabilityAfterForgetting(1.0, 0.5, 0.3), 0.0001);
+    }
 }
+
