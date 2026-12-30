@@ -17,10 +17,10 @@ fun review(state: MemoryState?, elapsedDays: Double, rating: Rating): MemoryStat
     val recall = retrievability(elapsedDays, state.stability)
 
     // Olvidado: la estabilidad baja. Recordado: crece.
-    val stability = if (rating == Rating.AGAIN) {
-        stabilityAfterForgetting(state.difficulty, state.stability, recall)
-    } else {
-        stabilityAfterRecall(state.difficulty, state.stability, recall, rating)
+    val stability = when {
+        elapsedDays < 1.0 -> stabilityAfterSameDay(state.stability, rating)
+        rating == Rating.AGAIN -> stabilityAfterForgetting(state.difficulty, state.stability, recall)
+        else -> stabilityAfterRecall(state.difficulty, state.stability, recall, rating)
     }
 
     return MemoryState(stability, nextDifficulty(state.difficulty, rating))

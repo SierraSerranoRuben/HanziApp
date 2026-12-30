@@ -51,5 +51,13 @@ class MemoryModelTest {
         assertEquals(1.9356, stabilityAfterForgetting(5.0, 10.0, 0.7), 0.0001);
         assertEquals(0.4759, stabilityAfterForgetting(1.0, 0.5, 0.3), 0.0001);
     }
+
+    @Test
+    fun `same day reviews barely change stability`() {
+        assertEquals(0.0834, stabilityAfterSameDay(0.212, Rating.AGAIN), 0.0001);
+        assertEquals(0.212, stabilityAfterSameDay(0.212, Rating.HARD), 0.0001);
+        assertEquals(0.2467, stabilityAfterSameDay(0.212, Rating.GOOD), 0.0001);
+        assertEquals(0.4244, stabilityAfterSameDay(0.212, Rating.EASY), 0.0001);
+    }
 }
 

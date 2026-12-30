@@ -66,3 +66,14 @@ fun stabilityAfterForgetting(
     val limit = stability / exp(DEFAULT_PARAMETERS[17] * DEFAULT_PARAMETERS[18])
     return min(next, limit)
 }
+
+/** Estabilidad al repasar otra vez el mismo día. */
+fun stabilityAfterSameDay(stability: Double, rating: Rating): Double {
+    val power = exp(DEFAULT_PARAMETERS[17] * (rating.value - 3 + DEFAULT_PARAMETERS[18]))
+    val increase = power * stability.pow(- DEFAULT_PARAMETERS[19])
+    return if (rating == Rating.AGAIN) {
+        stability * increase
+    } else {
+        stability * increase.coerceAtLeast(1.0)
+    }
+}
